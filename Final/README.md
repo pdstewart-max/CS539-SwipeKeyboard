@@ -12,6 +12,29 @@ The decoder runs in five stages:
 
 Origins: the code comes from `P3/model.ipynb` (the reference implementation) and `P3/context_lm/`, moved here unchanged. The tests in `tests/test_equiv_*.py` check that the moved code produces the same outputs as the notebook, and that the existing checkpoints still load with `strict=True`.
 
+## Start here: `end_to_end.ipynb`
+
+[`end_to_end.ipynb`](end_to_end.ipynb) is the one notebook with everything in it. It is saved with its outputs. Top to bottom, it covers:
+
+- **Data:** preparing the data.
+- **Main models:** training the encoder, the decoder and the language model, tuning α and evaluating.
+- **Experiments:** all 15 baselines and ablations, then every figure and an overview of every result.
+- **Live check:** the finished pipeline decodes test swipes, each with its sentence context, and the result is compared with the recorded numbers.
+- **Demo and tests:** the sentence demo, then the fast test suite.
+
+It calls the same code as the `swipe` commands below, and each stage writes the usual `runs/` directory. A stage that has already finished in `runs/` is reused, not rerun, so with the runs in this repository the whole notebook takes about 3 minutes. Settings in its first code cell:
+
+- `RUNS_DIR`: set it to an empty directory to retrain everything from scratch (about 4 days on MPS; see the [Training runbook](#training-runbook)).
+- `DRY_RUN = True`: every stage at small sizes, as a quick plumbing check.
+- `FORCE`: stages to rerun even if they have finished.
+
+```bash
+cd Final
+jupyter nbconvert --to notebook --execute end_to_end.ipynb --inplace    # or open it in Jupyter / VS Code and Run All
+```
+
+`results.ipynb` is the read-only report: the same tables, figures and analysis, read from `runs/` without running anything.
+
 ## Setup
 
 You need Python ≥ 3.12 (developed on 3.14, macOS, MPS). Install from the repository root:
@@ -22,7 +45,7 @@ pip install -e "Final[dev]"
 
 For the exact versions everything was tested with, install `pip install -r Final/requirements.txt` first, then `pip install -e Final --no-deps`.
 
-This installs the `swipe` command and the `swipe` package. The `dev` extra adds pytest and Jupyter for the tests and `results.ipynb`.
+This installs the `swipe` command and the `swipe` package. The `dev` extra adds pytest and Jupyter for the tests, `end_to_end.ipynb` and `results.ipynb`.
 
 Data and paths:
 
@@ -108,6 +131,8 @@ Final/
     experiments/          the baselines and ablations
     utils/                device, plotting, demo (Tkinter), report (results.ipynb helpers)
   tests/                  pytest: notebook equivalence, configs, runs, pipeline, plotting, demo, CLI dry runs
+  end_to_end.ipynb        everything in one notebook: every stage and experiment (reusing finished runs), results,
+                          a live end-to-end check, the demo and the tests
   results.ipynb           every result, read from runs/
   legacy/prototype/       the early Colab prototype, unchanged (its model is the baseline_prototype experiment)
   runs/                   outputs (git-ignored)
@@ -205,7 +230,7 @@ Run the steps in this order. Times are for MPS on an Apple-silicon Mac, measured
 | 6 | `swipe tune-alpha` | 2, 5 (and 4 for the encoder + decoder mode) | ~0.5–1 h per mode (LM scoring of ~100k candidate sets) | ~100 MB |
 | 7 | `swipe evaluate`, `swipe evaluate --lm` | 2 (4, 5) | ~15 min | — |
 | 8 | `swipe experiment run <name>` | see the table above | ~60–80 h for the six that train, a few hours for the rest | ~5 GB |
-| 9 | `swipe plot`, then `results.ipynb` | anything above | minutes | — |
+| 9 | `swipe plot`, then `results.ipynb` (or run steps 1–9 at once with `end_to_end.ipynb`) | anything above | minutes | — |
 
 Training steps 2, 4 and 5 can be stopped and restarted: each continues from its last checkpoint (`resume = true` in its config). Steps 2 and 5 are independent and can run on different machines. The ablations train their own models and depend only on step 1 (encoder ablations) or step 3 (decoder ablations).
 

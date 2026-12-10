@@ -1,0 +1,20 @@
+{
+ "name": "main",
+ "kind": "lm",
+ "question": "Fine-tune DistilGPT2 with LoRA on Swipe-1 sentences",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "fine-tuned DistilGPT2",
+   "split": "lm_validation",
+   "perplexity": 49.831511114579236,
+   "loss": 3.9086475372314453,
+   "epoch": 1,
+   "n": 200
+  }
+ ],
+ "selected": {
+  "best_epoch": 1
+ },
+ "seconds": 40.85863375663757
+}

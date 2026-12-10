@@ -1,0 +1,2 @@
+{"event": "val", "method": "greedy CTC (no lexicon)", "split": "val", "n": 5000, "top-1": 0.29, "mode": "encoder", "time": "2026-12-05T23:58:35"}
+{"event": "test", "method": "greedy CTC (no lexicon)", "split": "test", "n": 5000, "top-1": 0.2772, "mode": "encoder", "time": "2026-12-05T23:58:35"}

@@ -1,0 +1,3 @@
+{"event": "encode", "split": "train", "swipes": 20000, "seconds": 8.073178052902222, "bytes": 84022445, "time": "2026-12-05T23:47:51"}
+{"event": "encode", "split": "val", "swipes": 5000, "seconds": 1.1153461933135986, "bytes": 21007449, "time": "2026-12-05T23:47:52"}
+{"event": "encode", "split": "test", "swipes": 5000, "seconds": 1.7171390056610107, "bytes": 21007459, "time": "2026-12-05T23:47:54"}

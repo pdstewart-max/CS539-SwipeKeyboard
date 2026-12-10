@@ -1,0 +1,29 @@
+{
+ "name": "beam_encoder",
+ "kind": "experiments",
+ "question": "Encoder-only trie beam search (paper Table 3, first row)",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "beam search: encoder",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.8852,
+   "top-3": 0.9472,
+   "top-10": 0.9674,
+   "mode": "encoder",
+   "seconds": 6.652521848678589
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8754,
+   "top-3": 0.9428,
+   "top-10": 0.9624,
+   "mode": "encoder",
+   "seconds": 5.89931583404541
+  }
+ ],
+ "selected": {}
+}

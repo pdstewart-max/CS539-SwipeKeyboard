@@ -1,0 +1,45 @@
+{
+ "kind": "experiments",
+ "name": "lm_fusion",
+ "status": "done",
+ "dry_run": true,
+ "question": "What does sentence context add? (the full system)",
+ "started": "2026-12-06T00:31:51",
+ "finished": "2026-12-06T00:33:18",
+ "git_commit": "2856898",
+ "device": "mps",
+ "python": "3.14.3",
+ "torch": "2.13.0",
+ "host": "macOS-14.5-arm64-arm-64bit-Mach-O",
+ "inputs": {
+  "encoder/encoder": {
+   "path": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/encoder_best.pt",
+   "epoch": 1,
+   "sha256": "d46fb2e0e4861cae1b1e83cd7c0e631b31d7aa6be56c2c7ccaeccead57f2ba0d"
+  },
+  "encoder/lm": {
+   "path": null,
+   "label": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)",
+   "sha256": "160cb87a2ccbb739726a39b775878e4597d15ea41f70fce121a9c0c45bcfa6df",
+   "source": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/context_lm/checkpoint-5639"
+  },
+  "encoder_decoder/encoder": {
+   "path": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/encoder_best.pt",
+   "epoch": 1,
+   "sha256": "d46fb2e0e4861cae1b1e83cd7c0e631b31d7aa6be56c2c7ccaeccead57f2ba0d"
+  },
+  "encoder_decoder/decoder": {
+   "path": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/Final/runs/dry_run/decoder/main/checkpoints/decoder_best.pt",
+   "epoch": 2,
+   "sha256": "b69b40c76cd0bd8254047e6ce40765cd63d21353e68ac2c40dde1cb89edb88f7"
+  },
+  "encoder_decoder/lm": {
+   "path": null,
+   "label": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)",
+   "sha256": "160cb87a2ccbb739726a39b775878e4597d15ea41f70fce121a9c0c45bcfa6df",
+   "source": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/context_lm/checkpoint-5639"
+  }
+ },
+ "outputs": {},
+ "previous_status": "done"
+}

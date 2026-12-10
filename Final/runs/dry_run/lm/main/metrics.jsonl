@@ -1,0 +1,2 @@
+{"event": "val", "epoch": 1.0, "step": 125, "global_step": 125, "loss": 3.9086475372314453, "runtime": 2.3352, "samples_per_second": 85.647, "steps_per_second": 1.713, "perplexity": 49.831511114579236, "time": "2026-12-05T23:51:52"}
+{"event": "train", "epoch": 1.0, "step": 125, "global_step": 125, "train_runtime": 34.8543, "train_samples_per_second": 57.382, "train_steps_per_second": 3.586, "total_flos": 8324879745024.0, "train_loss": 4.050262939453125, "time": "2026-12-05T23:51:53"}

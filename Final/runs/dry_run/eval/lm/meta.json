@@ -1,0 +1,20 @@
+{
+ "kind": "eval",
+ "name": "lm",
+ "status": "done",
+ "dry_run": true,
+ "question": "Perplexity and next-word accuracy of the language models",
+ "started": "2026-12-05T23:52:51",
+ "finished": "2026-12-05T23:53:22",
+ "git_commit": "2856898",
+ "device": "mps",
+ "python": "3.14.3",
+ "torch": "2.13.0",
+ "host": "macOS-14.5-arm64-arm-64bit-Mach-O",
+ "inputs": {
+  "lm": {
+   "path": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/context_lm/checkpoint-5639"
+  }
+ },
+ "outputs": {}
+}

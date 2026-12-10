@@ -1,0 +1,9 @@
+{
+ "name": "encode",
+ "kind": "data",
+ "question": "Encode every split with the frozen encoder",
+ "dry_run": true,
+ "rows": [],
+ "selected": {},
+ "directory": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/Final/runs/dry_run/encoded/d46fb2e0e486"
+}

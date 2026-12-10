@@ -69,6 +69,12 @@ def build_parser():
                       help="print the median canvas aspect ratio of the training split and exit")
     demo.add_argument("--word", default="hello", help="the word whose ideal swipe --dry-run / --self-test injects")
     demo.add_argument("--no-lm", action="store_true", help="swipe scores only")
+    demo.add_argument("--sentence", help="swipe this sentence out word by word, each with the words before it as "
+                                         "context (window: ready in its field; --dry-run / --self-test: swiped out "
+                                         "and reported)")
+    demo.add_argument("--sloppiness", type=float,
+                      help="aim each letter off its key centre by N(0, this) key sizes (default: demo.sentence)")
+    demo.add_argument("--seed", type=int, help="the sloppiness's random seed (default: demo.sentence)")
 
     return parser
 
@@ -147,12 +153,21 @@ def main(argv=None):
     elif args.command == "demo":
         from .utils import demo
 
+        sentence = config["demo"]["sentence"]
+        for name in ("sloppiness", "seed"):
+            if getattr(args, name) is not None:
+                sentence[name] = getattr(args, name)
+
         if args.measure_aspect:
             demo.measure_aspect(config)
+        elif args.dry_run and not args.self_test and args.sentence is not None:
+            sentence["text"] = args.sentence
+            demo.headless_sentence(config, use_lm=not args.no_lm)
         elif args.dry_run and not args.self_test:
             demo.headless(config, word=args.word, use_lm=not args.no_lm)
         else:
-            demo.launch(config, self_test=args.self_test, word=args.word, use_lm=not args.no_lm)
+            demo.launch(config, self_test=args.self_test, word=args.word, sentence=args.sentence,
+                        use_lm=not args.no_lm)
 
 
 if __name__ == "__main__":

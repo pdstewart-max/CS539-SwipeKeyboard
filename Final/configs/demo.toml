@@ -7,3 +7,10 @@ aspect = 2.383                       # canvas_width / canvas_height: the median 
 
 [decode]
 top_k = 8                            # candidates shown
+
+[sentence]                           # "Swipe a sentence": each word swiped out in turn, with the words before it as context
+text = "let me know if you need anything"
+sloppiness = 0.3                     # each letter aimed off its key centre by N(0, sloppiness) key sizes; 0: ideal swipes
+seed = 4                             # the sloppiness's random seed: the same sentence and seed give the same swipes
+pause_ms = 1200                      # how long each word's candidates stay up before the next swipe
+suggestions = 5                      # the LM's next-word suggestions shown before each swipe

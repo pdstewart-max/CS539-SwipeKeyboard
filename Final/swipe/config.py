@@ -14,8 +14,12 @@ import contextlib
 import copy
 import json
 import os
-import tomllib
 from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python < 3.11 (e.g. a notebook kernel on 3.10): the same parser, packaged as tomli
+    import tomli as tomllib
 
 FINAL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = FINAL_DIR.parent

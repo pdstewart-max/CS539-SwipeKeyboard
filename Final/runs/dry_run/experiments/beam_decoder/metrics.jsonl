@@ -1,0 +1,4 @@
+{"event": "val", "method": "beam search: encoder", "split": "val", "n": 5000, "top-1": 0.8852, "top-3": 0.9472, "top-10": 0.9674, "mode": "encoder", "seconds": 6.825761079788208, "time": "2026-12-05T23:59:24"}
+{"event": "val", "method": "beam search: encoder + decoder", "split": "val", "n": 5000, "top-1": 0.8734, "top-3": 0.9424, "top-10": 0.9642, "mode": "encoder_decoder", "seconds": 6.171082973480225, "time": "2026-12-05T23:59:24"}
+{"event": "test", "method": "beam search: encoder", "split": "test", "n": 5000, "top-1": 0.8754, "top-3": 0.9428, "top-10": 0.9624, "mode": "encoder", "seconds": 4.899186849594116, "time": "2026-12-05T23:59:24"}
+{"event": "test", "method": "beam search: encoder + decoder", "split": "test", "n": 5000, "top-1": 0.8658, "top-3": 0.9372, "top-10": 0.96, "mode": "encoder_decoder", "seconds": 4.63527512550354, "time": "2026-12-05T23:59:24"}

@@ -1,0 +1,45 @@
+{
+ "name": "lm",
+ "kind": "eval",
+ "question": "Perplexity and next-word accuracy of the language models",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "pretrained",
+   "split": "lm_validation",
+   "perplexity": 115.89048113899788,
+   "loss": 4.752645617024608,
+   "top-1": 0.22659176029962547,
+   "top-5": 0.3951310861423221,
+   "n": 1068
+  },
+  {
+   "method": "pretrained",
+   "split": "test",
+   "perplexity": 133.83322080781195,
+   "loss": 4.8965944039299,
+   "top-1": 0.1816461684011353,
+   "top-5": 0.3595080416272469,
+   "n": 1057
+  },
+  {
+   "method": "fine-tuned",
+   "split": "lm_validation",
+   "perplexity": 54.77168330030208,
+   "loss": 4.0031733323073215,
+   "top-1": 0.250936329588015,
+   "top-5": 0.44569288389513106,
+   "n": 1068
+  },
+  {
+   "method": "fine-tuned",
+   "split": "test",
+   "perplexity": 67.60485375206963,
+   "loss": 4.213679781537464,
+   "top-1": 0.19299905392620625,
+   "top-5": 0.37464522232734154,
+   "n": 1057
+  }
+ ],
+ "selected": {}
+}

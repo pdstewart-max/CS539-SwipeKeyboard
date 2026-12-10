@@ -1,0 +1,22 @@
+{
+ "kind": "experiments",
+ "name": "greedy_ctc",
+ "status": "done",
+ "dry_run": true,
+ "question": "What do the lexicon and the beam search add over best-path decoding?",
+ "started": "2026-12-05T23:58:29",
+ "finished": "2026-12-05T23:58:35",
+ "git_commit": "2856898",
+ "device": "mps",
+ "python": "3.14.3",
+ "torch": "2.13.0",
+ "host": "macOS-14.5-arm64-arm-64bit-Mach-O",
+ "inputs": {
+  "encoder": {
+   "path": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/encoder_best.pt",
+   "epoch": 1,
+   "sha256": "d46fb2e0e4861cae1b1e83cd7c0e631b31d7aa6be56c2c7ccaeccead57f2ba0d"
+  }
+ },
+ "outputs": {}
+}

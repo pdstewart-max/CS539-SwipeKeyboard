@@ -125,6 +125,21 @@ def test_demo_window(runs):
     assert "demo self-test passed" in out
 
 
+def test_demo_sentence_headless(runs):
+    out = swipe(runs, "demo", "--sentence", "see you soon", extra=[f"paths.lexicon_dir={json.dumps(str(runs / 'lexicon'))}"])
+    assert "swiping 'see you soon'" in out and "top-1 over 3 words" in out
+
+
+def test_demo_sentence_window(runs):
+    """Opens the Tk window, swipes a sentence out with mouse events word by word and checks the report."""
+    probe = subprocess.run([sys.executable, "-c", "import tkinter; tkinter.Tk().destroy()"], capture_output=True)
+    if probe.returncode != 0:
+        pytest.skip("no display for Tk")
+    out = swipe(runs, "demo", "--self-test", "--sentence", "see you soon", "--set", "demo.sentence.pause_ms=200",
+                extra=[f"paths.lexicon_dir={json.dumps(str(runs / 'lexicon'))}"])
+    assert "demo self-test passed: swiped out 3 words" in out and "top-1 over 3 words" in out
+
+
 def test_every_run_is_finished(runs):
     unfinished = [str(d) for d in find_runs(runs / "dry_run") if Run.read_meta(d)["status"] != "done"]
     assert not unfinished

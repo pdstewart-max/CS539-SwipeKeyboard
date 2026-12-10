@@ -1,0 +1,4 @@
+{"event": "data", "split": "train", "rows": 20000, "kept": 19549, "time": "2026-12-05T23:46:27"}
+{"event": "data", "split": "val", "rows": 5000, "kept": 4863, "time": "2026-12-05T23:46:28"}
+{"event": "data", "split": "test", "rows": 5000, "kept": 4868, "time": "2026-12-05T23:46:29"}
+{"event": "data", "split": "lm", "train": 90215, "validation": 4748, "time": "2026-12-05T23:46:30"}

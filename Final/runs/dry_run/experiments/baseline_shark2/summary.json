@@ -1,0 +1,31 @@
+{
+ "name": "baseline_shark2",
+ "kind": "experiments",
+ "question": "How far does training-free template matching get?",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "SHARK\u00b2-style template matching",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.777999997138977,
+   "top-3": 0.871999979019165,
+   "top-10": 0.9115999937057495,
+   "pruning_recall": 0.9351999759674072
+  },
+  {
+   "method": "SHARK\u00b2-style template matching",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.7796000242233276,
+   "top-3": 0.8726000189781189,
+   "top-10": 0.9103999733924866,
+   "pruning_recall": 0.9340000152587891
+  }
+ ],
+ "selected": {
+  "sigma_shape": 0.2,
+  "sigma_location": 0.1,
+  "freq_weight": 0.02
+ }
+}

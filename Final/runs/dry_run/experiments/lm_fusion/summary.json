@@ -1,0 +1,100 @@
+{
+ "name": "lm_fusion",
+ "kind": "experiments",
+ "question": "What does sentence context add? (the full system)",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "encoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.9095,
+   "top-3": 0.966,
+   "top-10": 0.978,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  },
+  {
+   "method": "encoder, fine-tuned LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.811,
+   "top-3": 0.914,
+   "top-10": 0.978,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  },
+  {
+   "method": "encoder + fine-tuned LM (\u03b1 = 0.60)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.9305,
+   "top-3": 0.9645,
+   "top-10": 0.978,
+   "alpha": 0.6,
+   "fixed": 79,
+   "broken": 37,
+   "oracle": 0.978,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  },
+  {
+   "method": "encoder_decoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.8915,
+   "top-3": 0.958,
+   "top-10": 0.977,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  },
+  {
+   "method": "encoder_decoder, fine-tuned LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.795,
+   "top-3": 0.9055,
+   "top-10": 0.977,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  },
+  {
+   "method": "encoder_decoder + fine-tuned LM (\u03b1 = 0.65)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.9065,
+   "top-3": 0.95,
+   "top-10": 0.977,
+   "alpha": 0.65,
+   "fixed": 72,
+   "broken": 42,
+   "oracle": 0.977,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  }
+ ],
+ "selected": {
+  "encoder": {
+   "alpha": 0.6,
+   "by_top_k": {
+    "10": 0.6
+   }
+  },
+  "encoder_decoder": {
+   "alpha": 0.65,
+   "by_top_k": {
+    "10": 0.65
+   }
+  }
+ }
+}

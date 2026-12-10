@@ -1,0 +1,153 @@
+{
+ "name": "sweep_beam_width",
+ "kind": "experiments",
+ "question": "How does accuracy trade off against the beam width?",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "encoder, beam width 10",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.766,
+   "top-3": 0.8042,
+   "top-10": 0.808,
+   "mode": "encoder",
+   "beam_width": 10,
+   "seconds": 2.9236180782318115,
+   "ms_per_swipe": 0.5847236156463623
+  },
+  {
+   "method": "encoder, beam width 25",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8378,
+   "top-3": 0.891,
+   "top-10": 0.8986,
+   "mode": "encoder",
+   "beam_width": 25,
+   "seconds": 2.7889461517333984,
+   "ms_per_swipe": 0.5577892303466797
+  },
+  {
+   "method": "encoder, beam width 50",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8632,
+   "top-3": 0.9244,
+   "top-10": 0.9398,
+   "mode": "encoder",
+   "beam_width": 50,
+   "seconds": 4.2060630321502686,
+   "ms_per_swipe": 0.8412126064300537
+  },
+  {
+   "method": "encoder, beam width 100",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8754,
+   "top-3": 0.9428,
+   "top-10": 0.9624,
+   "mode": "encoder",
+   "beam_width": 100,
+   "seconds": 6.876284837722778,
+   "ms_per_swipe": 1.3752569675445556
+  },
+  {
+   "method": "encoder, beam width 200",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.881,
+   "top-3": 0.9518,
+   "top-10": 0.9754,
+   "mode": "encoder",
+   "beam_width": 200,
+   "seconds": 11.562145709991455,
+   "ms_per_swipe": 2.312429141998291
+  },
+  {
+   "method": "encoder, beam width 400",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8838,
+   "top-3": 0.9562,
+   "top-10": 0.98,
+   "mode": "encoder",
+   "beam_width": 400,
+   "seconds": 26.357686042785645,
+   "ms_per_swipe": 5.271537208557129
+  },
+  {
+   "method": "encoder + decoder, beam width 10",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.7638,
+   "top-3": 0.8046,
+   "top-10": 0.809,
+   "mode": "encoder_decoder",
+   "beam_width": 10,
+   "seconds": 2.6134307384490967,
+   "ms_per_swipe": 0.5226861476898194
+  },
+  {
+   "method": "encoder + decoder, beam width 25",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8304,
+   "top-3": 0.8864,
+   "top-10": 0.8968,
+   "mode": "encoder_decoder",
+   "beam_width": 25,
+   "seconds": 3.547914981842041,
+   "ms_per_swipe": 0.7095829963684082
+  },
+  {
+   "method": "encoder + decoder, beam width 50",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8556,
+   "top-3": 0.9208,
+   "top-10": 0.9376,
+   "mode": "encoder_decoder",
+   "beam_width": 50,
+   "seconds": 3.8242390155792236,
+   "ms_per_swipe": 0.7648478031158448
+  },
+  {
+   "method": "encoder + decoder, beam width 100",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8658,
+   "top-3": 0.9372,
+   "top-10": 0.96,
+   "mode": "encoder_decoder",
+   "beam_width": 100,
+   "seconds": 6.899947881698608,
+   "ms_per_swipe": 1.3799895763397216
+  },
+  {
+   "method": "encoder + decoder, beam width 200",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8706,
+   "top-3": 0.9466,
+   "top-10": 0.9726,
+   "mode": "encoder_decoder",
+   "beam_width": 200,
+   "seconds": 10.8743417263031,
+   "ms_per_swipe": 2.17486834526062
+  },
+  {
+   "method": "encoder + decoder, beam width 400",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8728,
+   "top-3": 0.949,
+   "top-10": 0.9756,
+   "mode": "encoder_decoder",
+   "beam_width": 400,
+   "seconds": 26.572582244873047,
+   "ms_per_swipe": 5.31451644897461
+  }
+ ],
+ "selected": {}
+}

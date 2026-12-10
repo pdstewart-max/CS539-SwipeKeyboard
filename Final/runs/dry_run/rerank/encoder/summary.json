@@ -1,0 +1,54 @@
+{
+ "name": "encoder",
+ "kind": "rerank",
+ "question": "Tune \u03b1 on validation, report test (encoder)",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "encoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8754,
+   "top-3": 0.9428,
+   "top-10": 0.9624,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  },
+  {
+   "method": "encoder, LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.799,
+   "top-3": 0.9064,
+   "top-10": 0.9624,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  },
+  {
+   "method": "encoder + LM (\u03b1 = 0.65)",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.9134,
+   "top-3": 0.9484,
+   "top-10": 0.9624,
+   "alpha": 0.65,
+   "fixed": 257,
+   "broken": 67,
+   "oracle": 0.9624,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+  }
+ ],
+ "selected": {
+  "alpha": 0.65,
+  "by_top_k": {
+   "10": 0.65
+  }
+ },
+ "lm": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)"
+}

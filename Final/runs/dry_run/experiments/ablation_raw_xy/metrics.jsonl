@@ -1,0 +1,12 @@
+{"event": "train", "epoch": 1, "step": 5, "global_step": 5, "ctc": 6.117067337036133, "emit": 0.000768873083870858, "lr": 0.0009833036548816433, "swipes_per_s": 901.6160601148007, "time": "2026-12-06T00:26:21"}
+{"event": "train", "epoch": 1, "step": 10, "global_step": 10, "ctc": 5.435940742492676, "emit": 0.0028241134714335203, "lr": 0.0008853617771282992, "swipes_per_s": 953.0217066935872, "time": "2026-12-06T00:26:26"}
+{"event": "train", "epoch": 1, "step": 15, "global_step": 15, "ctc": 4.917954921722412, "emit": 0.0, "lr": 0.0007170829482529427, "swipes_per_s": 976.653097667054, "time": "2026-12-06T00:26:31"}
+{"event": "val", "global_step": 19, "ctc": 5.342904090881348, "emit": 0.003458326682448387, "loss": 5.34307700721547, "greedy_acc": 0.0, "epoch": 1, "lr": 0.0005527063139463527, "seconds": 21.094578981399536, "time": "2026-12-06T00:26:36"}
+{"event": "train", "epoch": 2, "step": 5, "global_step": 24, "ctc": 3.8343193531036377, "emit": 6.045100349183485e-07, "lr": 0.00034241012977042235, "swipes_per_s": 1051.720582918674, "time": "2026-12-06T00:26:41"}
+{"event": "train", "epoch": 2, "step": 10, "global_step": 29, "ctc": 3.5412049293518066, "emit": 5.9853249695152044e-05, "lr": 0.00016351767721859174, "swipes_per_s": 1036.6201205804741, "time": "2026-12-06T00:26:46"}
+{"event": "train", "epoch": 2, "step": 15, "global_step": 34, "ctc": 3.410832643508911, "emit": 3.1448544177692384e-05, "lr": 4.955061581490493e-05, "swipes_per_s": 1041.513541428111, "time": "2026-12-06T00:26:51"}
+{"event": "val", "global_step": 38, "ctc": 3.446619987487793, "emit": 0.0009415744571015239, "loss": 3.4466670662106482, "greedy_acc": 0.0, "epoch": 2, "lr": 2e-05, "seconds": 20.280401945114136, "time": "2026-12-06T00:26:57"}
+{"event": "val", "method": "greedy CTC (no lexicon)", "split": "val", "n": 5000, "top-1": 0.0, "epoch": 2, "time": "2026-12-06T00:27:11"}
+{"event": "val", "method": "beam search: encoder", "split": "val", "n": 5000, "top-1": 0.08, "top-3": 0.109, "top-10": 0.121, "epoch": 2, "time": "2026-12-06T00:27:11"}
+{"event": "test", "method": "greedy CTC (no lexicon)", "split": "test", "n": 5000, "top-1": 0.0, "epoch": 2, "time": "2026-12-06T00:27:11"}
+{"event": "test", "method": "beam search: encoder", "split": "test", "n": 5000, "top-1": 0.0854, "top-3": 0.1132, "top-10": 0.125, "epoch": 2, "time": "2026-12-06T00:27:11"}

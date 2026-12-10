@@ -1,0 +1,57 @@
+{
+ "name": "main",
+ "kind": "eval",
+ "question": "Top-1/3/10 of the current checkpoints",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.29
+  },
+  {
+   "method": "beam: encoder",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.8852,
+   "top-3": 0.9472,
+   "top-10": 0.9674,
+   "seconds": 7.001924991607666
+  },
+  {
+   "method": "beam: encoder_decoder",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.8734,
+   "top-3": 0.9424,
+   "top-10": 0.9642,
+   "seconds": 7.163703918457031
+  },
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.2772
+  },
+  {
+   "method": "beam: encoder",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8754,
+   "top-3": 0.9428,
+   "top-10": 0.9624,
+   "seconds": 7.517733812332153
+  },
+  {
+   "method": "beam: encoder_decoder",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.8658,
+   "top-3": 0.9372,
+   "top-10": 0.96,
+   "seconds": 7.546557903289795
+  }
+ ],
+ "selected": {}
+}

@@ -1,0 +1,41 @@
+{
+ "name": "ablation_raw_xy",
+ "kind": "experiments",
+ "question": "Do the Savitzky-Golay derivatives and curvature help over raw (x, y)?",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.0,
+   "epoch": 2
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.08,
+   "top-3": 0.109,
+   "top-10": 0.121,
+   "epoch": 2
+  },
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.0,
+   "epoch": 2
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.0854,
+   "top-3": 0.1132,
+   "top-10": 0.125,
+   "epoch": 2
+  }
+ ],
+ "selected": {}
+}

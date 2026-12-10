@@ -1,0 +1,41 @@
+{
+ "name": "ablation_encoder_control60",
+ "kind": "experiments",
+ "question": "Matched control for the encoder ablations: the full encoder at the ablation budget",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.0,
+   "epoch": 2
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "val",
+   "n": 5000,
+   "top-1": 0.1672,
+   "top-3": 0.2104,
+   "top-10": 0.246,
+   "epoch": 2
+  },
+  {
+   "method": "greedy CTC (no lexicon)",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.0,
+   "epoch": 2
+  },
+  {
+   "method": "beam search: encoder",
+   "split": "test",
+   "n": 5000,
+   "top-1": 0.1662,
+   "top-3": 0.217,
+   "top-10": 0.2468,
+   "epoch": 2
+  }
+ ],
+ "selected": {}
+}

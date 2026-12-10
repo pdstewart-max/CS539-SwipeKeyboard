@@ -1,0 +1,100 @@
+{
+ "name": "lm_pretrained",
+ "kind": "experiments",
+ "question": "Does fine-tuning DistilGPT2 on Swipe-1 sentences help the reranking?",
+ "dry_run": true,
+ "rows": [
+  {
+   "method": "encoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.9095,
+   "top-3": 0.966,
+   "top-10": 0.978,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder, pretrained LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.7865,
+   "top-3": 0.906,
+   "top-10": 0.978,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder + pretrained LM (\u03b1 = 0.60)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.925,
+   "top-3": 0.963,
+   "top-10": 0.978,
+   "alpha": 0.6,
+   "fixed": 73,
+   "broken": 42,
+   "oracle": 0.978,
+   "top_k": 10,
+   "mode": "encoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder_decoder, no LM (\u03b1 = 1)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.8915,
+   "top-3": 0.958,
+   "top-10": 0.977,
+   "alpha": 1.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder_decoder, pretrained LM only (\u03b1 = 0)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.764,
+   "top-3": 0.8975,
+   "top-10": 0.977,
+   "alpha": 0.0,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "pretrained DistilGPT2"
+  },
+  {
+   "method": "encoder_decoder + pretrained LM (\u03b1 = 0.60)",
+   "split": "test",
+   "n": 2000,
+   "top-1": 0.901,
+   "top-3": 0.9485,
+   "top-10": 0.977,
+   "alpha": 0.6,
+   "fixed": 69,
+   "broken": 50,
+   "oracle": 0.977,
+   "top_k": 10,
+   "mode": "encoder_decoder",
+   "lm": "pretrained DistilGPT2"
+  }
+ ],
+ "selected": {
+  "encoder": {
+   "alpha": 0.6,
+   "by_top_k": {
+    "10": 0.6
+   }
+  },
+  "encoder_decoder": {
+   "alpha": 0.6,
+   "by_top_k": {
+    "10": 0.6
+   }
+  }
+ }
+}

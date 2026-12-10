@@ -69,7 +69,7 @@ Run these from anywhere. Paths in the configs are relative to the repository roo
 | `swipe experiment list` | Lists the baselines and ablations, each with its question and cost. | — |
 | `swipe experiment run NAME` | Runs one experiment (see the table below). | `runs/experiments/NAME` |
 | `swipe plot` | Draws every figure the runs support. | `runs/figures/` |
-| `swipe demo` | Opens a QWERTY window to swipe on with the mouse or trackpad. | — |
+| `swipe demo` | Opens a QWERTY window to swipe on with the mouse or trackpad, or to swipe a typed sentence out word by word. | — |
 
 Options:
 
@@ -80,9 +80,30 @@ Options:
 - **On training commands and `evaluate`:** `--run-name NAME` writes to `runs/<kind>/NAME`.
 - **On `demo`:**
   - `--no-lm`: swipe scores only.
-  - `--self-test`: opens the window, swipes `--word` with synthetic mouse events, checks that candidates appear, picks one and closes.
-  - `--dry-run`: no window. It decodes the ideal swipe of `--word` and prints the candidates.
+  - `--sentence TEXT`: the sentence to swipe out (see below). In the window it is put in the *Swipe a sentence* field.
+  - `--sloppiness S`, `--seed N`: how far each letter of a swiped-out word is aimed off its key centre (S key sizes, Gaussian) and the random seed. The defaults are in `configs/demo.toml` `[sentence]`.
+  - `--self-test`: opens the window, swipes `--word` with synthetic mouse events, checks that candidates appear, picks one and closes. With `--sentence`, it swipes the sentence out instead and checks the report.
+  - `--dry-run`: no window. It decodes the ideal swipe of `--word` and prints the candidates. With `--sentence`, it swipes the sentence out and prints each word's candidates and the report.
   - `--measure-aspect`: prints the training split's median canvas aspect ratio, which sets the window shape in `configs/demo.toml`.
+
+### Demo: context prediction
+
+The demo shows the language model's part in two ways:
+
+- **Suggestions.** Above the keys, the LM's next-word suggestions for the sentence so far are shown before each swipe. Clicking one appends it without swiping.
+- **Swipe a sentence.** Type a sentence below the keys and press *Swipe it* (or Enter). Each word is swiped out in turn and decoded with the words before it as context, then the intended word is appended, as a user would correct to it. With some sloppiness the swipe alone is ambiguous. For each word the report shows:
+  - whether the LM suggested it before the swipe;
+  - what the swipe alone (α = 1) puts first, and what `S(w)` puts first;
+  - the word's rank by the swipe alone → with the context;
+  - whether the context fixed it (green) or broke it (red).
+
+  The candidate table's `swipe #` column is each word's rank by the swipe alone, and ↑ marks a word the context moved up.
+
+The default, `let me know if you need anything` at sloppiness 0.3 and seed 4, has one word the context fixes: the swipe alone reads *if* as *of*, and the context puts *if* first (6/7 → 7/7 top-1). Without the window:
+
+```bash
+swipe demo --dry-run --sentence "let me know if you need anything"
+```
 
 `python Final/cli.py …` and `python -m swipe.cli …` are equivalent to `swipe …`. `python -m swipe.context …` is the LM's own command line, carried over from `P3/context_lm`.
 

@@ -62,6 +62,7 @@ def test_decode_matches_offline_beam_search(encoder_only, val_swipes):
                                    torch.tensor([s for _, s in offline]), atol=1e-3, rtol=0)
         # without an LM, S(w) is log P_swipe: the beam's order
         assert all(c.combined == c.swipe_logp for c in decoded.candidates)
+        assert [c.swipe_rank for c in decoded.candidates] == list(range(1, len(decoded.candidates) + 1))
         assert torch.isnan(torch.tensor([c.lm_logp for c in decoded.candidates])).all()
 
 
@@ -102,6 +103,13 @@ def test_partial_lm_untuned_alpha_and_fusion(module_tmp, val_swipes):
         expected = 0.5 * candidate.swipe_logp + 0.5 * candidate.lm_logp
         assert candidate.combined == pytest.approx(expected, abs=1e-5)
     assert [x.combined for x in c] == sorted((x.combined for x in c), reverse=True)
+    # swipe_rank: the order log P_swipe alone gives, over every candidate the LM scored
+    by_swipe = sorted(decoded.beam, key=lambda x: x.swipe_rank)
+    assert [x.swipe_rank for x in by_swipe] == list(range(1, len(decoded.beam) + 1))
+    assert [x.swipe_logp for x in by_swipe] == sorted((x.swipe_logp for x in by_swipe), reverse=True)
+    assert decoded.swipe_best is by_swipe[0]
+
+    assert len(pipeline.predict_next("I would like to", k=5)) == 5
 
 
 def test_dry_runs_prefer_real_checkpoints(tmp_path):

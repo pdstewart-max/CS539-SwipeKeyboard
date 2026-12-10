@@ -8,7 +8,7 @@
     missing, saying so in .status: no decoder -> encoder-only beam search with the Table 13 scoring; no LM -> swipe
     scores only (α = 1); an untuned α -> the config's α, labelled untuned.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import torch
 
@@ -32,14 +32,21 @@ class Candidate:
     swipe_logp: float    # log P_swipe(w | x): the beam scores log-softmaxed over the candidates
     lm_logp: float       # log P_LM(w | context), or nan without an LM
     combined: float      # S(w)
+    swipe_rank: int = 0  # 1-based rank by log P_swipe alone (α = 1) among the beam's candidates
 
 
 @dataclass
 class Decoded:
-    candidates: list     # [Candidate], best first by S(w)
+    candidates: list     # [Candidate], best first by S(w): the first top_k of beam
     trajectory: torch.Tensor  # xy [2, T_IN]: what the encoder saw
     alpha: float
     context: str
+    beam: list = field(default_factory=list)  # [Candidate]: every candidate the LM scored, best first by S(w)
+
+    @property
+    def swipe_best(self):
+        """The candidate the swipe alone (α = 1) puts first, or None."""
+        return min(self.beam, key=lambda c: c.swipe_rank, default=None)
 
 
 class SwipePipeline:
@@ -131,6 +138,13 @@ class SwipePipeline:
         return features
 
     @torch.no_grad()
+    def predict_next(self, context="", k=5):
+        """The LM's k most likely next words after context, as a keyboard's suggestion strip shows them ([] without an LM)."""
+        if self.lm is None:
+            return []
+        return self.lm.predict_next_words([context], k=k)[0]
+
+    @torch.no_grad()
     def decode(self, trajectory, context="", top_k=None):
         """
             trajectory: points [{"x", "y", "t"}] in the dataset frame (x, y in [0, 1] of the keyboard canvas, t in
@@ -172,8 +186,11 @@ class SwipePipeline:
             lm_logp = torch.full_like(swipe_logp, float("nan"))
             combined = swipe_logp.clone()
 
-        order = combined.argsort(descending=True, stable=True).tolist()[:k]
-        candidates = [Candidate(words[i], self.display(words[i]), swipe[i].item(), swipe_logp[i].item(),
-                                lm_logp[i].item(), combined[i].item()) for i in order]
+        swipe_rank = [0] * len(words)
+        for rank, i in enumerate(swipe_logp.argsort(descending=True, stable=True).tolist(), 1):
+            swipe_rank[i] = rank
+        order = combined.argsort(descending=True, stable=True).tolist()
+        beam = [Candidate(words[i], self.display(words[i]), swipe[i].item(), swipe_logp[i].item(), lm_logp[i].item(),
+                          combined[i].item(), swipe_rank[i]) for i in order]
 
-        return Decoded(candidates, xy, self.alpha, context)
+        return Decoded(beam[:k], xy, self.alpha, context, beam)

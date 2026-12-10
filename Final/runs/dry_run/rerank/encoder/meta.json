@@ -1,0 +1,28 @@
+{
+ "kind": "rerank",
+ "name": "encoder",
+ "status": "done",
+ "dry_run": true,
+ "question": "Tune \u03b1 on validation, report test (encoder)",
+ "started": "2026-12-05T23:53:42",
+ "finished": "2026-12-05T23:55:06",
+ "git_commit": "2856898",
+ "device": "mps",
+ "python": "3.14.3",
+ "torch": "2.13.0",
+ "host": "macOS-14.5-arm64-arm-64bit-Mach-O",
+ "inputs": {
+  "encoder": {
+   "path": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/encoder_best.pt",
+   "epoch": 1,
+   "sha256": "d46fb2e0e4861cae1b1e83cd7c0e631b31d7aa6be56c2c7ccaeccead57f2ba0d"
+  },
+  "lm": {
+   "path": null,
+   "label": "checkpoints/context_lm/checkpoint-5639 (partial: epoch 1 of 3)",
+   "sha256": "160cb87a2ccbb739726a39b775878e4597d15ea41f70fce121a9c0c45bcfa6df",
+   "source": "/Users/charleswills/All/Undergrad/CS539/integration-project/CS539-SwipeKeyboard/checkpoints/context_lm/checkpoint-5639"
+  }
+ },
+ "outputs": {}
+}
